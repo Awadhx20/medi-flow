@@ -1,13 +1,17 @@
 {
     "name": "MediFlow ERP",
     "version": "20.0.1.0",
-    "summary": "mediflow",
+    "summary": "Medical Clinic Management System",
     "author": "Awadh Balhool",
     "license": "LGPL-3",
     "depends": [
         'base'
     ],
-    "data": [],
+    "data": [
+        "security/ir.access.csv",   
+        "views/clinic_specialty_views.xml",
+          "views/menu_view.xml",
+    ],
     "application": True,
     "installable": True,
 }

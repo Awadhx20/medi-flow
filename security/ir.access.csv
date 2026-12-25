@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_clinic_specialty,access specialty,clinic.specialty,base.group_user,crud

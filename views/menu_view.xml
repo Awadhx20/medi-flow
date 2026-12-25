@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="medi_flow_root_menu"
+        name="medi_flow"
+        />
+
+    <menuitem id="medi_flow_specialty_menu"
+        name="specialty"
+        parent="medi_flow_root_menu"
+        action="clinic_specialty_view_Action"
+    />
+
+
+
+
+</odoo>
