@@ -13,6 +13,12 @@
     />
 
 
+     <menuitem id="medi_flow_doctor_menu"
+        name="Doctor"
+        parent="medi_flow_root_menu"
+        action="clinic_doctor__action_view"
+    />
+
 
 
 </odoo>

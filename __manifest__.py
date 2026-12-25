@@ -10,6 +10,7 @@
     "data": [
         "security/ir.access.csv",   
         "views/clinic_specialty_views.xml",
+         "views/clinic_doctor_views.xml",    
           "views/menu_view.xml",
     ],
     "application": True,
