@@ -24,6 +24,7 @@
         name="patient"
         parent="medi_flow_root_menu"
         action="clinic_patient_view_action"
+         
     />
 
 

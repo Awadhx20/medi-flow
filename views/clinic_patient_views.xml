@@ -1,106 +1,94 @@
+
 <odoo>
 
+    <!-- Patient List View -->
     <record id="clinic_patient_list_view" model="ir.ui.view">
-        <field name="name">clinic.patient_list</field>
-        <field name="model">res.partner</field>
-
+        <field name="name">clinic.patient.list</field>
+        <field name="model">clinic.patient</field>
         <field name="arch" type="xml">
-            <list>
-                <field name="patient_code"></field>
-                <field name="name"></field>
-                <field name="phone" />
-                <field name="age" />
-                <field name="birth_date" />
-                <field name="gender" />
-                <field name="blood_type" />
-
-
+            <list string="Patients">
+                <field name="patient_code"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="birth_date"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="blood_type"/>
             </list>
         </field>
     </record>
 
 
+    <!-- Patient Form View -->
     <record id="clinic_patient_view_form" model="ir.ui.view">
-        <field name="name">clinic_patient.view.form</field>
-        <field name="model">res.partner</field>
-
-
+        <field name="name">clinic.patient.form</field>
+        <field name="model">clinic.patient</field>
         <field name="arch" type="xml">
             <form string="Patient">
-
                 <sheet>
-
-
-                    <field name="image_1920"
-                        widget="image"
-                        class="oe_avatar"
-                        options="{'preview_image': 'image_128'}" />
 
                     <div class="oe_title">
                         <h1>
                             <field name="name"
-                                placeholder="Patient Name"
-                                required="1" />
+                                   placeholder="Patient Name"/>
                         </h1>
                     </div>
 
+                    <field name="image_1920"
+                           widget="image"
+                           class="oe_avatar"
+                           options="{'preview_image': 'image_1920'}"/>
+
                     <group>
                         <group string="Contact Information">
-                            <field name="patient_code" readonly="1" />
-                            <field name="phone" />
-                            <field name="email" widget="email" />
+                            
+                            <field name="phone"/>
+                            <field name="email"/>
                         </group>
 
-                        <group string="Personal Information">
-                            <field name="birth_date" />
-                            <field name="age" readonly="1" />
-                            <field name="gender" />
-                            <field name="blood_type" />
+                        <group string="Patient Information">
+                            <field name="patient_code" readonly="1"/>
+                            <field name="birth_date"/>
+                            <field name="age" readonly="1"/>
+                            <field name="gender"/>
+                            <field name="blood_type"/>
                         </group>
                     </group>
-
-                    <notebook>
-                        <page string="Medical Information">
-                            <group>
-                                <group>
-                                    <field name="blood_type" />
-                                </group>
-                            </group>
-                        </page>
-                    </notebook>
-
-                    <field name="is_patient" invisible="1" />
 
                 </sheet>
             </form>
         </field>
-
     </record>
 
-    <record id="clinic_patient_view_action" model="ir.actions.act_window">
-        <field name="name">clinic patient</field>
-        <field name="res_model">res.partner</field>
+
+    <!-- Patient Action -->
+    <record id="clinic_patient_view_action"
+            model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">clinic.patient</field>
         <field name="view_mode">list,form</field>
-        <field name="domain">[('is_patient','=',True)]</field>
-        <field name="context">{'default_is_patient': True}</field>
     </record>
 
 
-    <!-- ربط List View -->
-    <record id="clinic_patient_action_list" model="ir.actions.act_window.view">
-        <field name="sequence" eval="1" />
+    <!-- List View Binding -->
+    <record id="clinic_patient_action_list"
+            model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
         <field name="view_mode">list</field>
-        <field name="view_id" ref="clinic_patient_list_view" />
-        <field name="act_window_id" ref="clinic_patient_view_action" />
+        <field name="view_id" ref="clinic_patient_list_view"/>
+        <field name="act_window_id"
+               ref="clinic_patient_view_action"/>
     </record>
 
-    <!-- ربط Form View -->
-    <record id="clinic_patient_action_form" model="ir.actions.act_window.view">
-        <field name="sequence" eval="2" />
+
+    <!-- Form View Binding -->
+    <record id="clinic_patient_action_form"
+            model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
         <field name="view_mode">form</field>
-        <field name="view_id" ref="clinic_patient_view_form" />
-        <field name="act_window_id" ref="clinic_patient_view_action" />
+        <field name="view_id" ref="clinic_patient_view_form"/>
+        <field name="act_window_id"
+               ref="clinic_patient_view_action"/>
     </record>
-
 
 </odoo>

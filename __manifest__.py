@@ -9,7 +9,8 @@
     ],
     "data": [
         'data/sequence.xml',
-        "security/ir.access.csv",   
+        "security/clinic_security.xml" ,
+        "security/ir.access.csv", 
         
         "views/clinic_specialty_views.xml",
          "views/clinic_doctor_views.xml",    

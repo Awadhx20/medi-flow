@@ -1,5 +1,6 @@
 id,name,model_id,group_id/id,operation,domain
-access_clinic_specialty,access specialty,clinic.specialty,base.group_user,crud
-access_clinic_doctor,access doctor,clinic.doctor,base.group_user,crud
+access_clinic_patient_manager,Clinic Patient Manager,clinic.patient,medi_flow.clinic_manager_group,crud,
+access_clinic_patient_receptionist,Clinic Patient Receptionist,clinic.patient,medi_flow.clinic_receptionist_group,cru,
+access_clinic_patient_doctor,Clinic Patient Doctor,clinic.patient,medi_flow.clinic_doctor_group,r,
+access_clinic_patient_accountant,Clinic Patient Accountant,clinic.patient,medi_flow.clinic_accountant_group,r,
 
-access_clinic_patient,access patient,res.partner,base.group_user,crud
