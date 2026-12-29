@@ -11,11 +11,14 @@
         'data/sequence.xml',
         "security/clinic_security.xml" ,
         "security/ir.access.csv", 
-        
         "views/clinic_specialty_views.xml",
-         "views/clinic_doctor_views.xml",    
-         "views/clinic_patient_views.xml",    
-          "views/menu_view.xml",
+        'views/clinic_doctor_schedule_view.xml',
+        "views/clinic_doctor_views.xml",    
+        "views/clinic_patient_views.xml",    
+        "views/clinic_appointment_view.xml",    
+        'views/appointment_booking_wizard_views.xml',
+        "views/menu_view.xml",
+
     ],
     "application": True,
     "installable": True,

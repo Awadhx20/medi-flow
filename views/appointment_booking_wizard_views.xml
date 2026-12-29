@@ -1,0 +1,78 @@
+<odoo>
+
+    <!-- Appointment Booking Wizard Form -->
+    <record id="view_clinic_appointment_wizard_form" model="ir.ui.view">
+        <field name="name">clinic.appointment.wizard.form</field>
+        <field name="model">clinic.appointment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Appointment Booking">
+
+                <sheet>
+
+                    <field name="appointment_id" invisible="1" />
+
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="appointment_id" options="{'no_open': True}" />
+                            <field name="doctor_id" readonly="appointment_id"  options="{'no_open': True}" />
+                        </group>
+
+                        <group>
+                            <field name="appointment_date" />
+                        </group>
+                    </group>
+
+                    <group>
+                        <button
+                            name="action_generate_slots"
+                            type="object"
+                            string="Find Available Times"
+                            class="btn-primary"
+                        />
+                    </group>
+
+                    <separator string="Available Time Slots" />
+
+                    <field
+                        name="selected_slot_id"
+                        string="Choose an Available Time"
+                        widget="radio"
+                        domain="[('wizard_id', '=', id)]"
+                        options="{'horizontal': true}"
+                    />
+                </sheet>
+
+                <footer>
+
+                    <button
+                        name="action_confirm_booking"
+                        type="object"
+                        string="Confirm Booking"
+                        class="btn-primary"
+                    />
+
+                    <button
+                        string="Cancel"
+                        special="cancel"
+                        class="btn-secondary"
+                    />
+
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Appointment Booking Wizard Action -->
+    <record id="action_clinic_appointment_wizard"
+        model="ir.actions.act_window">
+
+        <field name="name">Book Appointment</field>
+        <field name="res_model">clinic.appointment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+
+    </record>
+
+</odoo>

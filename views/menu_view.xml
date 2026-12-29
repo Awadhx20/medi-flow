@@ -14,9 +14,9 @@
 
 
      <menuitem id="medi_flow_doctor_menu"
-        name="Doctor"
+        name="Doctors"
         parent="medi_flow_root_menu"
-        action="clinic_doctor__action_view"
+       
     />
 
 
@@ -25,6 +25,32 @@
         parent="medi_flow_root_menu"
         action="clinic_patient_view_action"
          
+    />
+
+     <menuitem id="medi_flow_clinic_appointment_menu"
+        name="appointment"
+        parent="medi_flow_root_menu"
+        action="clinic_appointment_view_action"
+         
+    />
+
+   
+
+   
+
+    <menuitem
+        id="medi_flow_clinic_appointment_menu"
+        name="Appointments"
+        parent="medi_flow_root_menu"
+        sequence="40"
+    />
+
+    <menuitem
+        id="medi_flow_appointment_booking_menu"
+        name="Book Appointment"
+        parent="medi_flow_clinic_appointment_menu"
+        action="action_clinic_appointment_wizard"
+        sequence="10"
     />
 
 

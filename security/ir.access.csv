@@ -4,3 +4,15 @@ access_clinic_patient_receptionist,Clinic Patient Receptionist,clinic.patient,me
 access_clinic_patient_doctor,Clinic Patient Doctor,clinic.patient,medi_flow.clinic_doctor_group,r,
 access_clinic_patient_accountant,Clinic Patient Accountant,clinic.patient,medi_flow.clinic_accountant_group,r,
 
+access_clinic_doctor_schedule_receptionist,doctor schedule Receptionist,clinic.doctor.schedule,medi_flow.clinic_receptionist_group,cru,
+
+
+access_clinic_doctor_receptionist,doctor  Receptionist,clinic.doctor,medi_flow.clinic_receptionist_group,cru,
+
+access_clinic_specialty,specialty Receptionist,clinic.specialty,medi_flow.clinic_receptionist_group,cru,
+access_clinic_appointment,appointment Receptionist,clinic.appointment,medi_flow.clinic_receptionist_group,cru,
+
+
+
+access_clinic_appointment_wizard,clinic.appointment.wizard,clinic.appointment.wizard,medi_flow.clinic_receptionist_group,cru,
+access_clinic_appointment_wizard.slot,clinic.appointment.wizard.slot,clinic.appointment.slot.wizard,medi_flow.clinic_receptionist_group,cru,

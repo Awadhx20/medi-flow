@@ -1,0 +1,21 @@
+<odoo>
+
+
+
+
+
+    <record id="clinic_doctor_schedule_action" model="ir.actions.act_window">
+        <field name="name">doctor schedule</field>
+        <field name="res_model">clinic.doctor.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+     <menuitem id="medi_flow_doctor_schedule"
+        name="doctor schedule"
+        parent="medi_flow_doctor_menu"
+        action="clinic_doctor_schedule_action"
+         
+    />
+</odoo>
