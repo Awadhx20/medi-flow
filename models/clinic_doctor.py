@@ -15,15 +15,24 @@ class ClinicDoctor(models.Model):
 
 
 
-
+    user_id = fields.Many2one(
+        'res.users',
+        string='Related User',
+        ondelete='restrict',
+        copy=False
+    )
+    _unique_user = models.Constraint(
+        'UNIQUE(user_id)',
+        'This user is already linked to another doctor.'
+    )
     _phone_unique=models.Constraint("UNIQUE(phone)" , "Phone number already exists!")
 
     @api.constrains('phone')
     def _check_phone(self):
         for doctor in self:
             phone = doctor.phone or ""
-            if len(phone)!=9:
-               raise ValidationError("Phone number must be at least 9 digits")
+            if len(phone) != 9:
+                raise ValidationError("Phone number must be exactly 9 digits.")
             if not phone.isdigit():
                 raise UserError("phone must be number")
             if  not phone.startswith('77'):

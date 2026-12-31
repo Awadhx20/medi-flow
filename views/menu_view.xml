@@ -4,7 +4,7 @@
     <menuitem
         id="medi_flow_root_menu"
         name="medi_flow"
-        />
+    />
 
     <menuitem id="medi_flow_specialty_menu"
         name="specialty"
@@ -13,36 +13,96 @@
     />
 
 
-     <menuitem id="medi_flow_doctor_menu"
+    <menuitem id="medi_flow_doctor_menu"
         name="Doctors"
         parent="medi_flow_root_menu"
-       
+        groups="clinic_receptionist_group"
     />
 
 
-     <menuitem id="medi_flow_patient_menu"
+    <menuitem id="medi_flow_patient_menu"
         name="patient"
         parent="medi_flow_root_menu"
         action="clinic_patient_view_action"
-         
+        groups="clinic_receptionist_group"
     />
 
-     <menuitem id="medi_flow_clinic_appointment_menu"
-        name="appointment"
-        parent="medi_flow_root_menu"
-        action="clinic_appointment_view_action"
-         
-    />
 
-   
 
-   
 
     <menuitem
         id="medi_flow_clinic_appointment_menu"
         name="Appointments"
         parent="medi_flow_root_menu"
+        action="clinic_appointment_view_action"
         sequence="40"
+        groups="clinic_receptionist_group"
+    />
+
+     <menuitem id="medi_flow_chields_doctor_menu"
+        name="doctor"
+        parent="medi_flow_doctor_menu"
+        action="clinic_doctor__action_view"
+         
+    />
+
+     <menuitem id="medi_flow_doctor_schedule"
+        name="doctor schedule"
+        parent="medi_flow_doctor_menu"
+        action="clinic_doctor_schedule_action"
+         
+    />
+
+    <record id="medi_flow_clinic_visit_menu" model="ir.ui.menu">
+        <field name="name">Visit</field>
+        <field name="parent_id" ref="medi_flow_root_menu"/>
+        <field name="active" eval="False"/>
+    </record>
+
+
+    <menuitem
+        id="clinic_appointment_waiting_queue_menu"
+        name="Waiting Queue"
+        parent="medi_flow_root_menu"
+        groups="clinic_doctor_group"
+        action="clinic_appointment_waiting_queue_action"
+        sequence="5"
+    />
+
+    <menuitem
+        id="clinic_doctor_my_appointments_menu"
+        name="My Appointments"
+        parent="medi_flow_root_menu"
+        groups="clinic_doctor_group"
+        action="clinic_doctor_my_appointments_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="clinic_doctor_my_visits_menu"
+        name="My Visits"
+        parent="medi_flow_root_menu"
+        action="clinic_doctor_my_visits_action"
+        groups="clinic_doctor_group"
+        sequence="20"
+    />
+
+    <menuitem
+        id="clinic_appointment_today_menu"
+        name="Today's Appointments"
+        parent="medi_flow_clinic_appointment_menu"
+        action="clinic_appointment_today_action"
+        groups="clinic_receptionist_group"
+        sequence="5"
+    />
+
+    <menuitem
+        id="clinic_appointment_view_menu"
+        name="Appointments"
+        parent="medi_flow_clinic_appointment_menu"
+        action="clinic_appointment_view_action"
+        groups="clinic_receptionist_group"
+        sequence="20"
     />
 
     <menuitem
@@ -50,10 +110,9 @@
         name="Book Appointment"
         parent="medi_flow_clinic_appointment_menu"
         action="action_clinic_appointment_wizard"
+        groups="clinic_receptionist_group"
         sequence="10"
     />
-
-
 
 
 </odoo>

@@ -12,10 +12,5 @@
 
 
 
-     <menuitem id="medi_flow_doctor_schedule"
-        name="doctor schedule"
-        parent="medi_flow_doctor_menu"
-        action="clinic_doctor_schedule_action"
-         
-    />
+
 </odoo>

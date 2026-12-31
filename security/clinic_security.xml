@@ -1,8 +1,7 @@
-
 <odoo>
 
     <record id="privilege_clinic_management"
-            model="res.groups.privilege">
+        model="res.groups.privilege">
         <field name="name">Clinic Management</field>
         <field name="description">Clinic Management Access</field>
     </record>
@@ -10,25 +9,26 @@
     <record id="clinic_manager_group" model="res.groups">
         <field name="name">Clinic Manager</field>
         <field name="privilege_id"
-               ref="privilege_clinic_management"/>
+            ref="privilege_clinic_management" />
     </record>
 
     <record id="clinic_receptionist_group" model="res.groups">
         <field name="name">Receptionist</field>
         <field name="privilege_id"
-               ref="privilege_clinic_management"/>
+            ref="privilege_clinic_management" />
     </record>
 
     <record id="clinic_doctor_group" model="res.groups">
         <field name="name">Doctor</field>
         <field name="privilege_id"
-               ref="privilege_clinic_management"/>
+            ref="privilege_clinic_management" />
     </record>
 
     <record id="clinic_accountant_group" model="res.groups">
         <field name="name">Accountant</field>
         <field name="privilege_id"
-               ref="privilege_clinic_management"/>
+            ref="privilege_clinic_management" />
     </record>
 
+   
 </odoo>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_clinic_prescription" model="report.paperformat">
+        <field name="name">MediFlow Prescription A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">36</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">16</field>
+        <field name="margin_right">16</field>
+        <field name="header_spacing">9</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_clinic_prescription" model="ir.actions.report">
+        <field name="name">Clinic Prescription</field>
+        <field name="model">clinic.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">medi_flow.report_clinic_prescription</field>
+        <field name="paperformat_id" ref="paperformat_clinic_prescription"/>
+        <field name="binding_model_id" ref="model_clinic_prescription"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Prescription - %s' % (object.visit_id.appointment_id.name or object.id)</field>
+    </record>
+
+    <template id="report_clinic_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="header" style="font-family: Arial, sans-serif; color: #17394a;">
+                    <table style="width: 100%; border-collapse: collapse; border-bottom: 2px solid #16776f;">
+                        <tr>
+                            <td style="border: 0; padding: 0 0 7px; vertical-align: middle;">
+                                <span style="font-size: 19px; font-weight: bold; color: #16776f;">MediFlow</span>
+                                <span style="font-size: 11px; color: #48616d;"> | Clinic Management</span>
+                            </td>
+                            <td style="border: 0; padding: 0 0 7px; text-align: right; font-size: 10px; color: #48616d;">
+                                Medical Records
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+                    <style>
+                        .mf-rx { font-family: Arial, sans-serif; color: #203541; font-size: 13px; line-height: 1.45; }
+                        .mf-rx h1 { font-size: 28px; font-weight: bold; color: #17394a; margin: 0 0 3px; }
+                        .mf-rx .mf-subtitle { color: #526a76; font-size: 11px; margin: 0 0 17px; }
+                        .mf-rx .mf-meta { width: 100%; border-collapse: collapse; background: #f1f6f6; border: 1px solid #cbdcdd; margin-bottom: 20px; }
+                        .mf-rx .mf-meta td { width: 50%; padding: 9px 12px; vertical-align: top; }
+                        .mf-rx .mf-label { display: block; font-size: 11px; color: #49636d; font-weight: bold; margin-bottom: 2px; }
+                        .mf-rx .mf-value { font-size: 14px; font-weight: bold; color: #17394a; overflow-wrap: break-word; }
+                        .mf-rx h2 { font-size: 15px; font-weight: bold; color: #16776f; margin: 0 0 8px; }
+                        .mf-rx .mf-meds { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                        .mf-rx .mf-meds th { background: #17394a; color: white; text-align: left; padding: 8px; font-size: 12px; }
+                        .mf-rx .mf-meds td { border-bottom: 1px solid #d6e2e4; padding: 9px 8px; vertical-align: top; word-wrap: break-word; }
+                        .mf-rx .mf-meds thead { display: table-header-group; }
+                        .mf-rx .mf-meds tr { page-break-inside: avoid; }
+                        .mf-rx .mf-medicine { font-weight: bold; color: #17394a; }
+                        .mf-rx .mf-instructions { color: #48616d; font-size: 11px; margin-top: 3px; white-space: pre-wrap; word-wrap: break-word; }
+                        .mf-rx .mf-notes { margin-top: 17px; white-space: pre-wrap; word-wrap: break-word; }
+                        .mf-rx .mf-signature { margin-top: 30px; width: 210px; page-break-inside: avoid; }
+                        .mf-rx .mf-signature-line { border-top: 1px solid #69818a; margin-bottom: 4px; }
+                    </style>
+                    <div class="page mf-rx">
+                        <h1>Medical Prescription</h1>
+                        <div class="mf-subtitle">Prescription details and medication instructions</div>
+                        <table class="mf-meta">
+                            <tr>
+                                <td>
+                                    <span class="mf-label">Patient</span>
+                                    <span class="mf-value" t-field="o.visit_id.patient_id.name"/>
+                                </td>
+                                <td>
+                                    <span class="mf-label">Doctor</span>
+                                    <span class="mf-value" t-field="o.visit_id.doctor_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="mf-label">Appointment reference</span>
+                                    <span class="mf-value" t-field="o.visit_id.appointment_id.name"/>
+                                </td>
+                                <td>
+                                    <span class="mf-label">Prescription date</span>
+                                    <span class="mf-value" t-field="o.prescription_date"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <h2>Medicines</h2>
+                        <table class="mf-meds">
+                            <thead>
+                                <tr>
+                                    <th style="width: 39%;">Medicine / Instructions</th>
+                                    <th style="width: 20%;">Dosage</th>
+                                    <th style="width: 23%;">Frequency</th>
+                                    <th style="width: 18%;">Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td>
+                                        <span class="mf-medicine" t-field="line.medicine_name"/>
+                                        <div class="mf-instructions" t-if="line.instructions" t-field="line.instructions"/>
+                                    </td>
+                                    <td><span t-field="line.dosage"/></td>
+                                    <td><span t-field="line.frequency"/></td>
+                                    <td><span t-field="line.duration"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mf-notes" t-if="o.notes">
+                            <h2>Notes</h2>
+                            <div t-field="o.notes"/>
+                        </div>
+                        <div class="mf-signature">
+                            <div class="mf-signature-line"/>
+                            <span class="mf-label">Doctor signature</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer" style="font-family: Arial, sans-serif; font-size: 9px; color: #48616d;">
+                    <table style="width: 100%; border-collapse: collapse; border-top: 1px solid #cbdcdd;">
+                        <tr>
+                            <td style="border: 0; padding-top: 5px;">MediFlow | Medical Prescription</td>
+                            <td style="border: 0; padding-top: 5px; text-align: right;">
+                                Page <span class="page"/> / <span class="topage"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

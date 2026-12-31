@@ -6,6 +6,15 @@ from odoo.exceptions import ValidationError, UserError
 class ClinicAppointment(models.Model):
     _name = 'clinic.appointment'
     _description = 'Clinic Appointment'
+    _rec_name = 'name'
+
+    name = fields.Char(
+        string='Appointment Reference',
+        required=True,
+        copy=False,
+        readonly=True,
+        default='New'
+    )
 
     patient_id = fields.Many2one(
         'clinic.patient',
@@ -21,7 +30,7 @@ class ClinicAppointment(models.Model):
 
     appointment_date = fields.Date(
         string='Appointment Date',
-        default=fields.Date.today,
+        default=fields.Date.context_today,
         required=True
     )
 
@@ -43,6 +52,7 @@ class ClinicAppointment(models.Model):
             ('in_consultation', 'In Consultation'),
             ('done', 'Done'),
             ('cancelled', 'Cancelled'),
+            ('no_show', 'No Show'),
         ],
         string='Status',
         default='draft',
@@ -53,9 +63,6 @@ class ClinicAppointment(models.Model):
         string='Notes'
     )
 
-    # --------------------------------------------------
-    # 1. Validate Appointment Time
-    # --------------------------------------------------
 
     @api.constrains('start_time', 'end_time')
     def _check_appointment_time(self):
@@ -76,9 +83,6 @@ class ClinicAppointment(models.Model):
                     "End time must be greater than start time."
                 )
 
-    # --------------------------------------------------
-    # 2. Validate Doctor Working Schedule
-    # --------------------------------------------------
 
     @api.constrains(
         'doctor_id',
@@ -118,9 +122,6 @@ class ClinicAppointment(models.Model):
                     "The appointment is outside the doctor's working hours."
                 )
 
-    # --------------------------------------------------
-    # 3. Prevent Doctor Appointment Overlap
-    # --------------------------------------------------
 
     @api.constrains(
         'doctor_id',
@@ -132,6 +133,8 @@ class ClinicAppointment(models.Model):
     def _check_doctor_appointment_overlap(self):
 
         for rec in self:
+            if rec.state in ('cancelled', 'no_show'):
+                continue
 
             overlapping = self.env[
                 'clinic.appointment'
@@ -139,7 +142,7 @@ class ClinicAppointment(models.Model):
                 ('doctor_id', '=', rec.doctor_id.id),
                 ('appointment_date', '=', rec.appointment_date),
                 ('id', '!=', rec.id),
-                ('state', '!=', 'cancelled'),
+                ('state', 'not in', ['cancelled', 'no_show']),
                 ('start_time', '<', rec.end_time),
                 ('end_time', '>', rec.start_time),
             ], limit=1)
@@ -149,10 +152,6 @@ class ClinicAppointment(models.Model):
                     "Doctor already has an appointment at this time."
                 )
 
-    # --------------------------------------------------
-    # 4. Prevent Patient Booking with Same Doctor
-    #    More Than Once on the Same Day
-    # --------------------------------------------------
 
     @api.constrains(
         'patient_id',
@@ -163,6 +162,8 @@ class ClinicAppointment(models.Model):
     def _check_patient_daily_appointment(self):
 
         for rec in self:
+            if rec.state in ('cancelled', 'no_show'):
+                continue
 
             existing = self.env[
                 'clinic.appointment'
@@ -171,7 +172,7 @@ class ClinicAppointment(models.Model):
                 ('doctor_id', '=', rec.doctor_id.id),
                 ('appointment_date', '=', rec.appointment_date),
                 ('id', '!=', rec.id),
-                ('state', '!=', 'cancelled'),
+                ('state', 'not in', ['cancelled', 'no_show']),
             ], limit=1)
 
             if existing:
@@ -180,16 +181,57 @@ class ClinicAppointment(models.Model):
                     "with this doctor on the same day."
                 )
 
-    # --------------------------------------------------
-    # 5. Reschedule Appointment
-    # --------------------------------------------------
+
+    @api.model
+    def _lock_doctor_calendars(self, doctor_ids):
+        doctors = self.env['clinic.doctor'].browse(sorted(set(doctor_ids)))
+        doctors.flush_recordset(['write_date'])
+        for doctor in doctors:
+            self.env.cr.execute(
+                "UPDATE clinic_doctor SET write_date = write_date WHERE id = %s",
+                [doctor.id],
+            )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        default_doctor = (
+            self.default_get(['doctor_id']).get('doctor_id')
+            if any('doctor_id' not in vals for vals in vals_list) else False
+        )
+        doctor_ids = [
+            vals.get('doctor_id', default_doctor) for vals in vals_list
+            if vals.get('doctor_id', default_doctor)
+        ]
+        if doctor_ids:
+            self._lock_doctor_calendars(doctor_ids)
+        for vals in vals_list:
+            if vals.get('name', 'New') == 'New':
+                vals['name'] = self.env[
+                    'ir.sequence'
+                ].next_by_code(
+                    'clinic.appointment'
+                ) or 'New'
+
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if set(vals).intersection({'doctor_id', 'patient_id', 'appointment_date',
+                                   'start_time', 'end_time', 'state'}):
+            doctor_ids = self.mapped('doctor_id').ids
+            if vals.get('doctor_id'):
+                doctor_ids.append(vals['doctor_id'])
+            if doctor_ids:
+                self._lock_doctor_calendars(doctor_ids)
+        return super().write(vals)
+
 
     def action_reschedule_appointment(self):
         self.ensure_one()
 
-        if self.state in ('done', 'cancelled'):
+        if self.state in ('in_consultation', 'done', 'cancelled', 'no_show'):
             raise UserError(
-                "You cannot reschedule a completed or cancelled appointment."
+                "You cannot reschedule an ongoing, completed, cancelled, "
+                "or missed appointment."
             )
 
         wizard = self.env[
@@ -213,9 +255,6 @@ class ClinicAppointment(models.Model):
             ).id,
         }
 
-    # --------------------------------------------------
-    # 6. Appointment Workflow
-    # --------------------------------------------------
 
     def action_confirm(self):
         for rec in self:
@@ -235,17 +274,54 @@ class ClinicAppointment(models.Model):
                     "Only confirmed appointments can be checked in."
                 )
 
+            if rec.appointment_date != fields.Date.context_today(rec):
+                raise UserError("Check In is available only on the appointment date.")
+
             rec.state = 'checked_in'
 
-    def action_start_consultation(self):
+    def action_mark_no_show(self):
         for rec in self:
 
-            if rec.state != 'checked_in':
+            if rec.state != 'confirmed':
                 raise UserError(
-                    "Patient must check in first."
+                    "Only confirmed appointments can be marked as No Show."
                 )
 
-            rec.state = 'in_consultation'
+            rec.state = 'no_show'
+
+    def action_start_consultation(self):
+        self.ensure_one()
+
+        if self.state != 'checked_in':
+            raise UserError(
+                "Only checked-in appointments can start consultation."
+            )
+
+        if self.appointment_date != fields.Date.context_today(self):
+            raise UserError("Start consultation on the appointment date.")
+
+        visit = self.env[
+            'clinic.visit'
+        ].search([
+            ('appointment_id', '=', self.id)
+        ], limit=1)
+
+        if not visit:
+            visit = self.env['clinic.visit'].create({
+                'appointment_id': self.id,
+            })
+
+        self.state = 'in_consultation'
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Clinic Visit',
+            'res_model': 'clinic.visit',
+            'res_id': visit.id,
+            'view_mode': 'form',
+            'view_id': self.env.ref('medi_flow.clinic_visit_form_view').id,
+            'target': 'current',
+        }
 
     def action_complete(self):
         for rec in self:
@@ -255,12 +331,15 @@ class ClinicAppointment(models.Model):
                     "Only appointments in consultation can be completed."
                 )
 
+            visit = self.env['clinic.visit'].search([('appointment_id', '=', rec.id)], limit=1)
+            if not visit or not (visit.diagnosis or '').strip():
+                raise UserError("Enter a diagnosis in the visit before completing the appointment.")
             rec.state = 'done'
 
     def action_cancel(self):
         for rec in self:
 
-            if rec.state in ('done', 'cancelled'):
+            if rec.state in ('in_consultation', 'done', 'cancelled', 'no_show'):
                 raise UserError(
                     "This appointment cannot be cancelled."
                 )

@@ -75,7 +75,7 @@ class ClinicPatient(models.Model):
   
     @api.constrains("birth_date")
     def _check_patient_birth_date(self):
-        today = fields.Date.today()
+        today = fields.Date.context_today(self)
 
         for rec in self:
             if rec.birth_date and rec.birth_date > today:
@@ -84,7 +84,7 @@ class ClinicPatient(models.Model):
    
     @api.depends("birth_date")
     def _compute_age(self):
-        today = fields.Date.today()
+        today = fields.Date.context_today(self)
 
         for rec in self:
             if not rec.birth_date:

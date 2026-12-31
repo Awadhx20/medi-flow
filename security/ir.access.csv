@@ -1,18 +1,16 @@
 id,name,model_id,group_id/id,operation,domain
-access_clinic_patient_manager,Clinic Patient Manager,clinic.patient,medi_flow.clinic_manager_group,crud,
-access_clinic_patient_receptionist,Clinic Patient Receptionist,clinic.patient,medi_flow.clinic_receptionist_group,cru,
-access_clinic_patient_doctor,Clinic Patient Doctor,clinic.patient,medi_flow.clinic_doctor_group,r,
-access_clinic_patient_accountant,Clinic Patient Accountant,clinic.patient,medi_flow.clinic_accountant_group,r,
-
-access_clinic_doctor_schedule_receptionist,doctor schedule Receptionist,clinic.doctor.schedule,medi_flow.clinic_receptionist_group,cru,
-
-
-access_clinic_doctor_receptionist,doctor  Receptionist,clinic.doctor,medi_flow.clinic_receptionist_group,cru,
-
-access_clinic_specialty,specialty Receptionist,clinic.specialty,medi_flow.clinic_receptionist_group,cru,
-access_clinic_appointment,appointment Receptionist,clinic.appointment,medi_flow.clinic_receptionist_group,cru,
+access_clinic_patient_rec,Clinic Patient Receptionist,clinic.patient,medi_flow.clinic_receptionist_group,cru,
+access_clinic_doctor_schedule_receptionist,Doctor Schedule Receptionist,clinic.doctor.schedule,medi_flow.clinic_receptionist_group,cru,
+access_clinic_doctor_receptionist,Doctor Receptionist,clinic.doctor,medi_flow.clinic_receptionist_group,cru,
+access_clinic_specialty_receptionist,Specialty Receptionist,clinic.specialty,medi_flow.clinic_receptionist_group,r,
+access_clinic_appointment_receptionist,Appointment Receptionist,clinic.appointment,medi_flow.clinic_receptionist_group,cru,
+access_clinic_appointment_wizard,Appointment Wizard Receptionist,clinic.appointment.wizard,medi_flow.clinic_receptionist_group,crud,
+access_clinic_appointment_wizard_slot,Appointment Wizard Slot Receptionist,clinic.appointment.slot.wizard,medi_flow.clinic_receptionist_group,crud,
+access_clinic_visit_receptionist,Clinic Visit Receptionist,clinic.visit,medi_flow.clinic_receptionist_group,r,
 
 
-
-access_clinic_appointment_wizard,clinic.appointment.wizard,clinic.appointment.wizard,medi_flow.clinic_receptionist_group,cru,
-access_clinic_appointment_wizard.slot,clinic.appointment.wizard.slot,clinic.appointment.slot.wizard,medi_flow.clinic_receptionist_group,cru,
+access_clinic_doctor_doctor,Clinic Doctor Access,clinic.doctor,medi_flow.clinic_doctor_group,r,"[('user_id', '=', user.id)]"
+access_clinic_appointment_doctor,Clinic Appointment Doctor,clinic.appointment,medi_flow.clinic_doctor_group,ru,"[('doctor_id.user_id', '=', user.id)]"
+access_clinic_visit_doctor,Clinic Visit Doctor,clinic.visit,medi_flow.clinic_doctor_group,cru,"[('doctor_id.user_id', '=', user.id)]"
+access_clinic_prescription_doctor,Clinic Prescription Doctor,clinic.prescription,medi_flow.clinic_doctor_group,cru,"[('visit_id.doctor_id.user_id', '=', user.id)]"
+access_clinic_prescription_line_doctor,Clinic Prescription Line Doctor,clinic.prescription.line,medi_flow.clinic_doctor_group,cru,"[('prescription_id.visit_id.doctor_id.user_id', '=', user.id)]"

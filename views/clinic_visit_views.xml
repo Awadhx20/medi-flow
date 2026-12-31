@@ -1,0 +1,134 @@
+<odoo>
+
+    <record id="clinic_visit_list_view" model="ir.ui.view">
+        <field name="name">clinic.visit.list</field>
+        <field name="model">clinic.visit</field>
+        <field name="arch" type="xml">
+            <list string="Clinic Visits" create="0">
+                <field name="appointment_id" />
+                <field name="patient_id" />
+                <field name="doctor_id" />
+                <field name="visit_date" />
+            </list>
+        </field>
+    </record>
+
+
+    <record id="clinic_visit_form_view" model="ir.ui.view">
+        <field name="name">clinic.visit.form</field>
+        <field name="model">clinic.visit</field>
+        <field name="arch" type="xml">
+            <form string="Clinic Visit" create="0">
+                <header>
+                    <button name="action_print_prescription" type="object"
+                        string="Print Prescription" class="btn-secondary"
+                        invisible="not prescription_ids"/>
+                    <button name="action_complete_visit" type="object" string="Complete"
+                        class="btn-primary" invisible="appointment_state != 'in_consultation'"/>
+                    <field name="appointment_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_previous_visits" type="object"
+                                class="oe_stat_button" icon="fa-history"
+                                string="Previous Visits"/>
+                    </div>
+                    <group string="Visit Information">
+                        <field name="appointment_id" readonly="1" />
+                        <field name="visit_date" />
+                    </group>
+
+                    <group string="Patient Information">
+                        <field name="patient_id" readonly="1" />
+                        <field name="doctor_id" readonly="1" />
+                    </group>
+
+                    <notebook>
+                        <page string="Medical Assessment">
+                            <group>
+                                <field name="chief_complaint" />
+                                <field name="symptoms" />
+                            </group>
+                        </page>
+
+                        <page string="Diagnosis &amp; Treatment">
+                            <group>
+                                <field name="diagnosis" />
+                                <field name="treatment_plan" />
+                            </group>
+                        </page>
+
+                        <page string="Additional Notes">
+                            <field name="notes" nolabel="1" />
+                        </page>
+                        <page string="Prescription">
+                            <field name="prescription_ids">
+                                <list delete="0">
+                                    <field name="prescription_date" />
+                                    <field name="notes" />
+                                </list>
+
+                                <form string="Prescription">
+                                    <sheet>
+                                        <group string="Prescription Information">
+                                            <field name="prescription_date" />
+                                            <field name="notes" />
+                                        </group>
+
+                                        <group string="Medicines">
+                                            <field name="line_ids">
+                                                <list editable="bottom">
+                                                    <field name="medicine_name" />
+                                                    <field name="dosage" />
+                                                    <field name="frequency" />
+                                                    <field name="duration" />
+                                                    <field name="instructions" />
+                                                </list>
+                                            </field>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+    <record id="clinic_doctor_my_visits_search_view" model="ir.ui.view">
+        <field name="name">clinic.visit.doctor.search</field>
+        <field name="model">clinic.visit</field>
+        <field name="arch" type="xml">
+            <search string="My Visits">
+                <field name="patient_id"/>
+                <field name="appointment_id"/>
+                <field name="visit_date"/>
+                <filter name="today" string="Today"
+                    domain="[('visit_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_date" string="Date" context="{'group_by': 'visit_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_doctor_my_visits_action" model="ir.actions.act_window">
+        <field name="name">My Visits</field>
+        <field name="res_model">clinic.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="clinic_visit_list_view"/>
+        <field name="search_view_id" ref="clinic_doctor_my_visits_search_view"/>
+        <field name="domain">[('doctor_id.user_id', '=', uid)]</field>
+    </record>
+
+    <record id="clinic_visit_view_action" model="ir.actions.act_window">
+        <field name="name">clinic visit</field>
+        <field name="res_model">clinic.visit</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+    
+</odoo>

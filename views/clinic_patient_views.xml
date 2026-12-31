@@ -1,7 +1,6 @@
 
 <odoo>
 
-    <!-- Patient List View -->
     <record id="clinic_patient_list_view" model="ir.ui.view">
         <field name="name">clinic.patient.list</field>
         <field name="model">clinic.patient</field>
@@ -19,7 +18,6 @@
     </record>
 
 
-    <!-- Patient Form View -->
     <record id="clinic_patient_view_form" model="ir.ui.view">
         <field name="name">clinic.patient.form</field>
         <field name="model">clinic.patient</field>
@@ -61,7 +59,6 @@
     </record>
 
 
-    <!-- Patient Action -->
     <record id="clinic_patient_view_action"
             model="ir.actions.act_window">
         <field name="name">Patients</field>
@@ -70,7 +67,6 @@
     </record>
 
 
-    <!-- List View Binding -->
     <record id="clinic_patient_action_list"
             model="ir.actions.act_window.view">
         <field name="sequence" eval="1"/>
@@ -81,7 +77,6 @@
     </record>
 
 
-    <!-- Form View Binding -->
     <record id="clinic_patient_action_form"
             model="ir.actions.act_window.view">
         <field name="sequence" eval="2"/>

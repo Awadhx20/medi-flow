@@ -5,7 +5,8 @@
     "author": "Awadh Balhool",
     "license": "LGPL-3",
     "depends": [
-        'base'
+        'base',
+        'web',
     ],
     "data": [
         'data/sequence.xml',
@@ -15,7 +16,10 @@
         'views/clinic_doctor_schedule_view.xml',
         "views/clinic_doctor_views.xml",    
         "views/clinic_patient_views.xml",    
-        "views/clinic_appointment_view.xml",    
+        "views/clinic_appointment_view.xml", 
+        "reports/clinic_prescription_report.xml",
+        "views/clinic_visit_views.xml",    
+   
         'views/appointment_booking_wizard_views.xml',
         "views/menu_view.xml",
 

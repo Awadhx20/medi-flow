@@ -53,7 +53,7 @@ class CLinicDoctorSchedule(models.Model):
                     "Start time must be between 00:00 and 24:00."
                 )
 
-            if not (0 <= record.end_time < 24):
+            if not (0 < record.end_time <= 24):
                 raise ValidationError(
                     "End time must be between 00:00 and 24:00."
                 )

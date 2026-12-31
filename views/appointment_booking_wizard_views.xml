@@ -1,6 +1,5 @@
 <odoo>
 
-    <!-- Appointment Booking Wizard Form -->
     <record id="view_clinic_appointment_wizard_form" model="ir.ui.view">
         <field name="name">clinic.appointment.wizard.form</field>
         <field name="model">clinic.appointment.wizard</field>
@@ -64,7 +63,6 @@
     </record>
 
 
-    <!-- Appointment Booking Wizard Action -->
     <record id="action_clinic_appointment_wizard"
         model="ir.actions.act_window">
 
