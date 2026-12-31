@@ -26,22 +26,24 @@ visits. Waiting Queue is refreshed manually in Odoo.
 
 ## Interface previews
 
-The following interface illustrations use synthetic data and show the intended
-doctor workflow. They are visual examples, not Odoo screenshots.
+Screenshots of the MediFlow workflow in Odoo. Patient and doctor names have
+been replaced with sample labels for publication.
 
 ### Waiting Queue
 
-![Waiting Queue interface illustration](docs/images/waiting-queue.png)
+![Waiting Queue](docs/images/waiting-queue.png)
 
 ### Clinic Visit
 
-![Clinic Visit interface illustration](docs/images/clinic-visit.png)
+![Clinic Visit](docs/images/clinic-visit.png)
+
+### Prescription Entry
+
+![Prescription entry](docs/images/prescription-entry.png)
 
 ### Prescription PDF
 
-Sample prescription report preview with fictional data.
-
-![Prescription report preview](docs/images/prescription.png)
+![Prescription report](docs/images/prescription.png)
 ## Run locally
 
 Install the module from the Odoo addons directory. Link each doctor to the
